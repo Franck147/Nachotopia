@@ -1,0 +1,48 @@
+<section class="relative min-h-screen bg-[#F0F7FF] flex flex-col items-center pt-24 overflow-hidden">
+  
+  <!-- Contenedor de Texto Centralizado -->
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+    
+    <!-- Tagline (Texto pequeño superior) -->
+    <p class="text-[10px] md:text-xs font-bold tracking-[0.2em] text-slate-500 uppercase mb-6">
+      SERVICIO PROFESIONAL, TOQUE PERSONAL.
+    </p>
+
+    <!-- Título Principal -->
+    <h1 class="text-4xl md:text-7xl font-extrabold text-[#003D3D] mb-8 leading-[1.1] tracking-tight">
+      Creado por Amantes de las Mascotas,<br class="hidden md:block" />
+      Hecho para tu Tranquilidad
+    </h1>
+
+    <!-- Subtítulo -->
+    <p class="text-slate-600 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+      Porque tus mascotas merecen más que solo cuidado: merecen personas que realmente las entiendan. 
+      Eso es lo que nos hace diferentes.
+    </p>
+
+    <!-- Botón de Acción (Estilo Negro Redondeado) -->
+    <div class="flex justify-center mb-16">
+      <button
+        type="button"
+        class="bg-black text-white px-10 py-4 rounded-full font-bold text-sm hover:scale-105 transition-transform shadow-lg"
+        (click)="modal.abrir()"
+      >
+        Reservar Cita
+      </button>
+    </div>
+  </div>
+
+  <!-- SECCIÓN DE LA IMAGEN: Aquí es donde incluyes a la señorita con los animales -->
+  <div class="relative w-full max-w-6xl mt-auto px-4 flex justify-center">
+    <!-- 
+      IMPORTANTE: Para que se vea como en la imagen de referencia, 
+      tu imagen debe ser un PNG con fondo transparente. 
+    -->
+    <img
+      src="images/inicio.png"
+      alt="Ilustración de Nachotopia"
+      class="w-full h-auto max-h-[500px] object-contain"
+    />
+  </div>
+
+</section>

@@ -1,0 +1,55 @@
+    <section class="py-12 px-4 sm:px-6 lg:px-8 bg-gray-50">
+      <div class="max-w-7xl mx-auto">
+        <div
+          class="relative rounded-3xl overflow-hidden p-10 md:p-14"
+          style="background: linear-gradient(135deg, #7EDEC4 0%, #5BC8A8 50%, #3DB892 100%);"
+        >
+          <!-- Círculos decorativos de fondo -->
+          <div class="absolute top-0 right-0 w-64 h-64 rounded-full bg-white/10 -translate-y-20 translate-x-20 pointer-events-none"></div>
+          <div class="absolute bottom-0 left-0 w-48 h-48 rounded-full bg-white/10 translate-y-16 -translate-x-16 pointer-events-none"></div>
+
+          <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+
+            <!-- Columna izquierda: texto de la oferta y cuenta regresiva -->
+            <div class="text-center md:text-left">
+              <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 text-white text-sm font-bold mb-5">
+                <span class="animate-pulse">🎉</span> Oferta por Tiempo Limitado
+              </div>
+
+              <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold font-display text-white mb-3">
+                Ventajas de Primera Visita
+              </h2>
+              <p class="text-white/80 text-lg mb-2">
+                Obtén <span class="text-white font-bold text-2xl">20% DESCUENTO</span> en tu primera sesión de peluquería
+              </p>
+              <p class="text-white/60 text-sm">Sin código necesario — el descuento se aplica automáticamente al pagar</p>
+
+              <!-- Cuenta regresiva animada con señal -->
+              <div class="flex items-center gap-3 mt-6 justify-center md:justify-start flex-wrap">
+                <span class="text-white/80 text-sm font-medium">La oferta termina en:</span>
+                @for (unidad of temporizador(); track unidad.etiqueta; let esUltimo = $last) {
+                  <div class="bg-white/20 backdrop-blur-sm rounded-xl px-3 py-2 text-center min-w-[52px]">
+                    <div class="text-white font-bold text-xl leading-none">{{ unidad.valor }}</div>
+                    <div class="text-white/60 text-xs mt-1">{{ unidad.etiqueta }}</div>
+                  </div>
+                  @if (!esUltimo) {
+                    <span class="text-white font-bold text-xl">:</span>
+                  }
+                }
+              </div>
+            </div>
+
+            <!-- Columna derecha: ícono decorativo y botón CTA -->
+            <div class="flex flex-col items-center gap-4 flex-shrink-0">
+              <div class="w-28 h-28 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center text-6xl shadow-lg">
+                🐾
+              </div>
+              <button class="px-8 py-4 bg-white text-brand-navy font-bold rounded-full text-base hover:opacity-90 active:scale-95 transition-all duration-200 shadow-lg hover:shadow-xl whitespace-nowrap">
+                Reclamar Descuento →
+              </button>
+              <p class="text-white/50 text-xs text-center">Válido solo para nuevos clientes · Uno por hogar</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

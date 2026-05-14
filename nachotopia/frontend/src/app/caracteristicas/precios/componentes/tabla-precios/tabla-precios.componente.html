@@ -1,0 +1,121 @@
+    <section id="precios" class="py-20 md:py-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+
+        <!-- Encabezado de la sección -->
+        <div class="text-center mb-12">
+          <div class="section-tag justify-center">
+            <span>✦</span> Planes de Precios
+          </div>
+          <h2 class="section-title text-brand-navy mb-4">
+            Precios Simples y Transparentes<br />
+            <span class="gradient-text">Para Cada Familia</span>
+          </h2>
+          <p class="section-subtitle mx-auto mb-8">
+            Sin cargos ocultos. Cancela cuando quieras. Comienza con una prueba gratuita de 14 días en cualquier plan.
+          </p>
+
+          <!-- Toggle Mensual / Anual -->
+          <div class="inline-flex items-center bg-gray-100 rounded-full p-1.5 gap-1">
+            <button
+              class="px-6 py-2 rounded-full text-sm font-semibold transition-all duration-200"
+              [ngClass]="!esAnual() ? 'bg-white text-brand-navy shadow-card' : 'text-gray-500'"
+              (click)="esAnual.set(false)"
+            >Mensual</button>
+            <button
+              class="px-6 py-2 rounded-full text-sm font-semibold transition-all duration-200 flex items-center gap-2"
+              [ngClass]="esAnual() ? 'bg-white text-brand-navy shadow-card' : 'text-gray-500'"
+              (click)="esAnual.set(true)"
+            >
+              Anual
+              <span class="text-xs bg-brand-mint text-brand-navy font-bold px-2 py-0.5 rounded-full">Ahorra 20%</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cuadrícula de planes de precios -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-start">
+          @for (plan of svc.planesPrecios(); track plan.id) {
+
+            <!-- Tarjeta de plan individual -->
+            <div [ngClass]="clasesTarjeta(plan)">
+
+              <!-- Insignia de plan más popular -->
+              @if (plan.esPopular) {
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-purple text-white text-xs font-bold px-5 py-1.5 rounded-full shadow-brand whitespace-nowrap">
+                  ✦ Más Popular
+                </div>
+              }
+
+              <!-- Encabezado del plan: nombre y descripción -->
+              <div class="mb-6">
+                <h3
+                  class="text-lg font-bold font-display mb-1"
+                  [ngClass]="plan.esPopular ? 'text-white' : 'text-brand-navy'"
+                >{{ plan.nombre }}</h3>
+                <p class="text-sm" [ngClass]="plan.esPopular ? 'text-white/60' : 'text-gray-400'">
+                  {{ plan.descripcion }}
+                </p>
+              </div>
+
+              <!-- Visualización del precio -->
+              <div class="mb-8">
+                <div class="flex items-end gap-1">
+                  <span
+                    class="text-5xl font-bold font-display"
+                    [ngClass]="plan.esPopular ? 'text-white' : 'text-brand-navy'"
+                  >{{ precioActual(plan) }}</span>
+                  <span class="mb-2 text-sm" [ngClass]="plan.esPopular ? 'text-white/50' : 'text-gray-400'">/mes</span>
+                </div>
+                <!-- Información de facturación anual cuando está activo el toggle anual -->
+                @if (esAnual()) {
+                  <p class="text-xs mt-1" [ngClass]="plan.esPopular ? 'text-brand-mint' : 'text-brand-purple'">
+                    Facturado {{ facturacionAnual(plan) }} — ahorra {{ ahorroAnual(plan) }}
+                  </p>
+                }
+              </div>
+
+              <!-- Lista de características incluidas y no incluidas -->
+              <ul class="space-y-3 mb-8 flex-1">
+                @for (caracteristica of plan.caracteristicas; track caracteristica) {
+                  <li class="flex items-start gap-3 text-sm">
+                    <span
+                      class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
+                      [ngClass]="plan.esPopular ? 'bg-brand-mint' : 'bg-pastel-purple'"
+                    >
+                      <svg class="w-3 h-3" [ngClass]="plan.esPopular ? 'text-brand-navy' : 'text-brand-purple'"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                      </svg>
+                    </span>
+                    <span [ngClass]="plan.esPopular ? 'text-white/80' : 'text-gray-600'">{{ caracteristica }}</span>
+                  </li>
+                }
+                <!-- Características no incluidas (tachadas) -->
+                @for (elemento of plan.noIncluye; track elemento) {
+                  <li class="flex items-start gap-3 text-sm opacity-40">
+                    <span class="w-5 h-5 rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <svg class="w-3 h-3 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"/>
+                      </svg>
+                    </span>
+                    <span [ngClass]="plan.esPopular ? 'text-white/40' : 'text-gray-400'">{{ elemento }}</span>
+                  </li>
+                }
+              </ul>
+
+              <!-- Botón de conversión (CTA) -->
+              <button
+                class="w-full py-3.5 rounded-full font-semibold text-sm transition-all duration-200 active:scale-95"
+                [ngClass]="clasesBoton(plan)"
+              >{{ plan.etiquetaCta }}</button>
+            </div>
+          }
+        </div>
+
+        <!-- Nota informativa al pie de la sección -->
+        <p class="text-center text-gray-400 text-sm mt-10">
+          Todos los planes incluyen una prueba gratuita de 14 días. Sin tarjeta de crédito requerida.
+          <a routerLink="/preguntas" class="text-brand-purple hover:underline ml-1">¿Preguntas? Ver FAQ →</a>
+        </p>
+      </div>
+    </section>

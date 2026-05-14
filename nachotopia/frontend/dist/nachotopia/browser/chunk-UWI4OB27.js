@@ -1,0 +1,1 @@
+import{K as r,ia as e}from"./chunk-SIY33HRW.js";var a=class t{constructor(){this.abierto=e(!1)}abrir(){this.abierto.set(!0)}cerrar(){this.abierto.set(!1)}static{this.\u0275fac=function(o){return new(o||t)}}static{this.\u0275prov=r({token:t,factory:t.\u0275fac,providedIn:"root"})}};export{a};

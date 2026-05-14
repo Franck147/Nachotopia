@@ -1,0 +1,80 @@
+    <section class="bg-gradient-to-br from-brand-navy to-[#2d1b69] py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <div class="max-w-7xl mx-auto relative">
+
+        <!-- Burbujas decorativas de fondo -->
+        <div class="absolute top-0 right-0 w-72 h-72 bg-brand-purple/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-48 h-48 bg-brand-pink/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10">
+          <!-- Encabezado de la sección -->
+          <div class="text-center mb-14">
+            <div class="section-tag text-brand-mint justify-center">
+              <span>★★★★★</span> Prueba Social
+            </div>
+            <h2 class="section-title text-white mb-4">
+              Con la Confianza de Miles de<br />
+              <span class="text-brand-purple">Dueños de Mascotas</span>
+            </h2>
+            <p class="section-subtitle text-white/60 mx-auto">
+              No se lo tome solo de nuestra palabra — esto es lo que dice la familia Nachotopia.
+            </p>
+          </div>
+
+          <!-- Fila de avatares de dueños de mascotas -->
+          <div class="flex justify-center mb-10">
+            <div class="flex -space-x-3">
+              @for (avatar of avataresMascotas; track avatar.alt) {
+                <div
+                  class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-brand-purple/30 hover:z-10 hover:scale-110 transition-transform duration-200 cursor-pointer"
+                  style="border: 3px solid #1A1B4B;"
+                >
+                  <img [src]="avatar.src" [alt]="avatar.alt" class="w-full h-full object-cover" />
+                </div>
+              }
+              <!-- Indicador de clientes adicionales -->
+              <div
+                class="w-12 h-12 rounded-full bg-brand-purple flex items-center justify-center text-white text-xs font-bold ring-2 ring-brand-purple/30"
+                style="border: 3px solid #1A1B4B;"
+              >+9K</div>
+            </div>
+          </div>
+
+          <!-- Valoración media -->
+          <div class="flex justify-center items-center gap-3 mb-14">
+            <div class="flex gap-1">
+              @for (s of [1,2,3,4,5]; track s) {
+                <span class="text-brand-orange text-2xl">★</span>
+              }
+            </div>
+            <span class="text-white text-xl font-bold">4.9</span>
+            <span class="text-white/50 text-sm">de más de 2.400 reseñas</span>
+          </div>
+
+          <!-- Cuadrícula de estadísticas -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            @for (estadistica of svc.estadisticas(); track estadistica.etiqueta) {
+              <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 text-center hover:bg-white/15 transition-colors duration-200 group">
+                <div class="text-4xl font-bold font-display text-white mb-1 group-hover:text-brand-purple transition-colors duration-200">
+                  {{ estadistica.valor }}
+                </div>
+                <div class="text-white/60 text-sm font-medium">{{ estadistica.etiqueta }}</div>
+              </div>
+            }
+          </div>
+
+          <!-- Barra de socios y certificaciones -->
+          <div class="mt-16 pt-10 border-t border-white/10">
+            <p class="text-center text-white/40 text-xs font-medium uppercase tracking-widest mb-8">
+              Recomendados y certificados por
+            </p>
+            <div class="flex flex-wrap justify-center gap-8 md:gap-16 items-center">
+              @for (socio of socios; track socio) {
+                <div class="text-white/30 font-bold text-sm md:text-base tracking-widest uppercase hover:text-white/60 transition-colors cursor-pointer">
+                  {{ socio }}
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

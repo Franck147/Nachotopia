@@ -1,0 +1,116 @@
+    <section id="preguntas" class="py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-gray-50">
+      <div class="max-w-7xl mx-auto">
+
+        <!-- Encabezado de la sección -->
+        <div class="text-center mb-14">
+          <div class="section-tag justify-center">
+            <span>✦</span> Preguntas Frecuentes
+          </div>
+          <h2 class="section-title text-brand-navy mb-4">
+            ¿Tienes Preguntas?<br />
+            <span class="gradient-text">Tenemos Respuestas</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
+
+          <!-- Barra lateral izquierda: categorías -->
+          <div class="lg:col-span-1">
+
+            <div class="bg-white rounded-3xl p-6 shadow-card mb-6">
+              <h3 class="font-bold text-brand-navy text-sm uppercase tracking-wider mb-4">Explorar por Tema</h3>
+              <div class="space-y-2">
+                @for (cat of svc.categorias(); track cat.id) {
+                  <button
+                    class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-left text-sm font-medium transition-all duration-200"
+                    [ngClass]="claseBotonCategoria(cat.id)"
+                    (click)="seleccionarCategoria(cat.id)"
+                  >
+                    <!-- Ícono de la categoría mediante mapa de caracteres -->
+                    <span class="text-base w-5 text-center">{{ iconoCategoria(cat.icono) }}</span>
+                    {{ cat.etiqueta }}
+                    <!-- Insignia con el número de preguntas en esa categoría -->
+                    <span class="ml-auto text-xs font-bold px-2 py-0.5 rounded-full"
+                      [ngClass]="claseInsignia(cat.id)">
+                      {{ contarPorCategoria(cat.id) }}
+                    </span>
+                  </button>
+                }
+              </div>
+            </div>
+
+            <!-- Burbuja de testimonio destacado -->
+            <div class="bg-brand-navy rounded-3xl p-6 relative overflow-hidden">
+              <div class="absolute top-4 right-5 text-6xl text-brand-purple/30 font-serif leading-none pointer-events-none">"</div>
+              <div class="relative z-10">
+                <div class="flex gap-0.5 mb-3">
+                  @for (s of [1,2,3,4,5]; track s) {
+                    <span class="text-brand-orange text-base">★</span>
+                  }
+                </div>
+                <p class="text-white/80 text-sm leading-relaxed mb-5 italic">
+                  "Nachotopia cambió radicalmente el cuidado de Max. El equipo de peluquería recuerda todas sus peculiaridades y las llamadas veterinarias han detectado problemas a tiempo. ¡Somos clientes de por vida!"
+                </p>
+                <div class="flex items-center gap-3">
+                  <img
+                    src="https://placehold.co/44x44/A580FF/ffffff?text=MG"
+                    alt="María G."
+                    class="w-11 h-11 rounded-full ring-2 ring-brand-purple/50"
+                  />
+                  <div>
+                    <div class="text-white font-bold text-sm">María G.</div>
+                    <div class="text-white/50 text-xs">Dueña de Max — Golden Retriever</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sección derecha: acordeón de preguntas -->
+          <div class="lg:col-span-2">
+            <div class="space-y-3">
+              @for (item of svc.preguntasFiltradas(); track item.id) {
+                <div
+                  class="bg-white rounded-2xl border border-gray-100 overflow-hidden card-hover cursor-pointer"
+                  (click)="alternar(item.id)"
+                >
+                  <!-- Fila de la pregunta -->
+                  <div class="flex items-center justify-between gap-4 p-6">
+                    <h4 class="font-semibold text-brand-navy text-sm md:text-base leading-snug">
+                      {{ item.pregunta }}
+                    </h4>
+                    <!-- Botón de apertura/cierre del acordeón -->
+                    <div
+                      class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300"
+                      [ngClass]="claseIconoAcordeon(item.id)"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Panel de respuesta (se muestra cuando el item está abierto) -->
+                  @if (itemAbiertoId() === item.id) {
+                    <div class="px-6 pb-6">
+                      <div class="h-px bg-gray-100 mb-4"></div>
+                      <p class="text-gray-500 text-sm leading-relaxed">{{ item.respuesta }}</p>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Invitación a contactar al equipo de soporte -->
+            <div class="mt-8 bg-pastel-purple rounded-3xl p-6 flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+              <div class="text-4xl">💬</div>
+              <div class="text-center sm:text-left flex-1">
+                <h4 class="font-bold text-brand-navy mb-1">¿Aún tienes dudas?</h4>
+                <p class="text-gray-500 text-sm">Nuestro equipo está disponible de lunes a sábado, de 8h a 20h.</p>
+              </div>
+              <button class="btn-primary flex-shrink-0">Chatea con Nosotros</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

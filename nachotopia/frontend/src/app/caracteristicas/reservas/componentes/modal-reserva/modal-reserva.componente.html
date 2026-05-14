@@ -1,0 +1,283 @@
+@if (modal.abierto()) {
+  <!-- Backdrop -->
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+    (click)="cerrar()"
+  >
+    <!-- Tarjeta del modal — detiene propagación del click del backdrop -->
+    <div
+      class="relative bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto"
+      (click)="$event.stopPropagation()"
+    >
+
+      <!-- ── Encabezado ───────────────────────────────────────── -->
+      <div class="flex items-center justify-between px-6 pt-6 pb-4 border-b border-gray-100">
+        <div>
+          <h2 class="text-xl font-bold font-display text-brand-navy">Reservar Cita</h2>
+          @if (paso() < 4) {
+            <p class="text-xs text-gray-400 mt-0.5">Paso {{ paso() }} de 3</p>
+          }
+        </div>
+        <button
+          class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors text-gray-400 hover:text-gray-600"
+          (click)="cerrar()"
+          aria-label="Cerrar modal"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- ── Indicador de pasos ───────────────────────────────── -->
+      @if (paso() < 4) {
+        <div class="flex items-center gap-2 px-6 pt-4">
+          @for (n of [1, 2, 3]; track n) {
+            <div
+              class="flex-1 h-1.5 rounded-full transition-colors duration-300"
+              [ngClass]="paso() >= n ? 'bg-brand-purple' : 'bg-gray-100'"
+            ></div>
+          }
+        </div>
+        <div class="flex justify-between px-6 mt-1 mb-4">
+          <span class="text-[10px] font-semibold" [ngClass]="paso() >= 1 ? 'text-brand-purple' : 'text-gray-300'">Tus datos</span>
+          <span class="text-[10px] font-semibold" [ngClass]="paso() >= 2 ? 'text-brand-purple' : 'text-gray-300'">Tu mascota</span>
+          <span class="text-[10px] font-semibold" [ngClass]="paso() >= 3 ? 'text-brand-purple' : 'text-gray-300'">La cita</span>
+        </div>
+      }
+
+      <!-- ══════════════════════════════════════════════════════ -->
+      <!-- PASO 1: Datos personales                              -->
+      <!-- ══════════════════════════════════════════════════════ -->
+      @if (paso() === 1) {
+        <form [formGroup]="formDatos" class="px-6 pb-6 space-y-4" (ngSubmit)="avanzar()">
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Nombre completo *</label>
+            <input
+              type="text"
+              formControlName="nombreCliente"
+              placeholder="María García"
+              class="w-full px-4 py-3 rounded-xl border text-sm transition-colors outline-none"
+              [ngClass]="invalido('datos','nombreCliente') ? 'border-red-400 bg-red-50' : 'border-gray-200 focus:border-brand-purple'"
+            />
+            @if (invalido('datos','nombreCliente')) {
+              <p class="text-xs text-red-500 mt-1">Ingresa tu nombre completo.</p>
+            }
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Correo electrónico *</label>
+            <input
+              type="email"
+              formControlName="emailCliente"
+              placeholder="maria@ejemplo.com"
+              class="w-full px-4 py-3 rounded-xl border text-sm transition-colors outline-none"
+              [ngClass]="invalido('datos','emailCliente') ? 'border-red-400 bg-red-50' : 'border-gray-200 focus:border-brand-purple'"
+            />
+            @if (invalido('datos','emailCliente')) {
+              <p class="text-xs text-red-500 mt-1">Ingresa un correo válido.</p>
+            }
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Teléfono *</label>
+            <input
+              type="tel"
+              formControlName="telefonoCliente"
+              placeholder="+52 55 1234 5678"
+              class="w-full px-4 py-3 rounded-xl border text-sm transition-colors outline-none"
+              [ngClass]="invalido('datos','telefonoCliente') ? 'border-red-400 bg-red-50' : 'border-gray-200 focus:border-brand-purple'"
+            />
+            @if (invalido('datos','telefonoCliente')) {
+              <p class="text-xs text-red-500 mt-1">Ingresa un teléfono válido.</p>
+            }
+          </div>
+
+          <button type="submit" class="btn-primary w-full mt-2">
+            Siguiente → Mi Mascota
+          </button>
+        </form>
+      }
+
+      <!-- ══════════════════════════════════════════════════════ -->
+      <!-- PASO 2: Datos de la mascota                           -->
+      <!-- ══════════════════════════════════════════════════════ -->
+      @if (paso() === 2) {
+        <form [formGroup]="formMascota" class="px-6 pb-6 space-y-4" (ngSubmit)="avanzar()">
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Nombre de la mascota *</label>
+            <input
+              type="text"
+              formControlName="nombreMascota"
+              placeholder="Max, Luna, Coco…"
+              class="w-full px-4 py-3 rounded-xl border text-sm transition-colors outline-none"
+              [ngClass]="invalido('mascota','nombreMascota') ? 'border-red-400 bg-red-50' : 'border-gray-200 focus:border-brand-purple'"
+            />
+            @if (invalido('mascota','nombreMascota')) {
+              <p class="text-xs text-red-500 mt-1">Ingresa el nombre de tu mascota.</p>
+            }
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Tipo de mascota *</label>
+            <select
+              formControlName="tipoMascota"
+              class="w-full px-4 py-3 rounded-xl border text-sm transition-colors outline-none bg-white"
+              [ngClass]="invalido('mascota','tipoMascota') ? 'border-red-400 bg-red-50' : 'border-gray-200 focus:border-brand-purple'"
+            >
+              <option value="" disabled selected>Selecciona el tipo…</option>
+              @for (tipo of tiposMascota; track tipo) {
+                <option [value]="tipo">{{ tipo | titlecase }}</option>
+              }
+            </select>
+            @if (invalido('mascota','tipoMascota')) {
+              <p class="text-xs text-red-500 mt-1">Selecciona el tipo de mascota.</p>
+            }
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Raza <span class="font-normal text-gray-400">(opcional)</span></label>
+            <input
+              type="text"
+              formControlName="razaMascota"
+              placeholder="Golden Retriever, Persa…"
+              class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-purple text-sm transition-colors outline-none"
+            />
+          </div>
+
+          <div class="flex gap-3 pt-2">
+            <button type="button" class="btn-outline flex-1" (click)="retroceder()">← Atrás</button>
+            <button type="submit" class="btn-primary flex-1">Siguiente → La Cita</button>
+          </div>
+        </form>
+      }
+
+      <!-- ══════════════════════════════════════════════════════ -->
+      <!-- PASO 3: Datos de la cita                              -->
+      <!-- ══════════════════════════════════════════════════════ -->
+      @if (paso() === 3) {
+        <form [formGroup]="formCita" class="px-6 pb-6 space-y-4" (ngSubmit)="enviar()">
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Servicio *</label>
+            <select
+              formControlName="servicioId"
+              class="w-full px-4 py-3 rounded-xl border text-sm transition-colors outline-none bg-white"
+              [ngClass]="invalido('cita','servicioId') ? 'border-red-400 bg-red-50' : 'border-gray-200 focus:border-brand-purple'"
+            >
+              <option value="" disabled selected>Selecciona un servicio…</option>
+              @for (srv of reservaSvc.serviciosDisponibles(); track srv.id) {
+                <option [value]="srv.id">{{ srv.nombre }} — ${{ srv.precio }}</option>
+              }
+              @if (reservaSvc.serviciosDisponibles().length === 0) {
+                <option disabled>Cargando servicios…</option>
+              }
+            </select>
+            @if (invalido('cita','servicioId')) {
+              <p class="text-xs text-red-500 mt-1">Selecciona un servicio.</p>
+            }
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Fecha *</label>
+            <input
+              type="date"
+              formControlName="fecha"
+              [min]="fechaMinima"
+              class="w-full px-4 py-3 rounded-xl border text-sm transition-colors outline-none"
+              [ngClass]="invalido('cita','fecha') ? 'border-red-400 bg-red-50' : 'border-gray-200 focus:border-brand-purple'"
+              (change)="alCambiarFecha(campo('cita','fecha').value)"
+            />
+            @if (invalido('cita','fecha')) {
+              <p class="text-xs text-red-500 mt-1">Selecciona una fecha.</p>
+            }
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Hora *</label>
+            <select
+              formControlName="hora"
+              class="w-full px-4 py-3 rounded-xl border text-sm transition-colors outline-none bg-white"
+              [ngClass]="invalido('cita','hora') ? 'border-red-400 bg-red-50' : 'border-gray-200 focus:border-brand-purple'"
+            >
+              <option value="" disabled selected>Selecciona un horario…</option>
+              @for (slot of slotsDisponibles(); track slot) {
+                <option [value]="slot">{{ slot }}</option>
+              }
+              @if (slotsDisponibles().length === 0) {
+                <option disabled>No hay horarios disponibles para esta fecha</option>
+              }
+            </select>
+            @if (invalido('cita','hora')) {
+              <p class="text-xs text-red-500 mt-1">Selecciona un horario.</p>
+            }
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">
+              Notas adicionales <span class="font-normal text-gray-400">(opcional)</span>
+            </label>
+            <textarea
+              formControlName="notas"
+              rows="3"
+              placeholder="Alergias, comportamiento especial, instrucciones particulares…"
+              class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-purple text-sm transition-colors outline-none resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Error del servidor -->
+          @if (errorServidor()) {
+            <div class="flex items-start gap-2 bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-sm text-red-600">
+              <svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              {{ errorServidor() }}
+            </div>
+          }
+
+          <div class="flex gap-3 pt-2">
+            <button type="button" class="btn-outline flex-1" (click)="retroceder()" [disabled]="enviando()">← Atrás</button>
+            <button type="submit" class="btn-primary flex-1" [disabled]="enviando()">
+              @if (enviando()) {
+                <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
+                </svg>
+                Reservando…
+              } @else {
+                Confirmar Reserva ✦
+              }
+            </button>
+          </div>
+        </form>
+      }
+
+      <!-- ══════════════════════════════════════════════════════ -->
+      <!-- PASO 4: Confirmación de éxito                         -->
+      <!-- ══════════════════════════════════════════════════════ -->
+      @if (paso() === 4) {
+        <div class="px-6 py-10 text-center">
+          <div class="w-20 h-20 bg-brand-mint/20 rounded-full flex items-center justify-center mx-auto mb-5">
+            <svg class="w-10 h-10 text-brand-mint" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold font-display text-brand-navy mb-2">¡Cita Reservada!</h3>
+          <p class="text-gray-500 text-sm mb-3">
+            Hemos recibido tu solicitud. Te contactaremos pronto para confirmar.
+          </p>
+          <div class="inline-block bg-gray-50 rounded-xl px-4 py-2 mb-6">
+            <p class="text-xs text-gray-400">Número de reserva</p>
+            <p class="text-brand-purple font-mono font-bold text-sm">{{ idReserva().slice(0,8).toUpperCase() }}</p>
+          </div>
+          <button class="btn-primary w-full" (click)="cerrar()">
+            Perfecto, ¡hasta pronto! 🐾
+          </button>
+        </div>
+      }
+
+    </div>
+  </div>
+}

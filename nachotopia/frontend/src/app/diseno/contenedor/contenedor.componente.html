@@ -1,0 +1,16 @@
+    <!-- Estructura principal: nav + contenido + pie de página -->
+    <div class="min-h-screen flex flex-col">
+      <!-- Barra de navegación fija superior -->
+      <app-barra-nav />
+
+      <!-- Área principal de contenido dónde se renderizan las rutas hijas -->
+      <main class="flex-1">
+        <router-outlet />
+      </main>
+
+      <!-- Pie de página global de la aplicación -->
+      <app-pie-pagina />
+    </div>
+
+    <!-- Modal global de reservas — disponible en toda la app -->
+    <app-modal-reserva />
